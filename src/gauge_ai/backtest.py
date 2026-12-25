@@ -66,38 +66,77 @@ def run(outcomes: Sequence[Outcome], model: Model) -> list[Trial]:
     return trials
 
 
+def error_by_week(weeks: Sequence[int], values: Sequence[float]) -> float:
+    """The standard error of the mean of ``values``, counting weeks.
+
+    Ratio estimator: each week contributes how far its total is from what the
+    overall mean would give a week of its size.
+    """
+    mean = statistics.fmean(values)
+    residuals: dict[int, float] = defaultdict(float)
+    for week, value in zip(weeks, values, strict=True):
+        residuals[week] += value - mean
+    k = len(residuals)
+    return math.sqrt(k / (k - 1) * sum(r * r for r in residuals.values())) / len(values)
+
+
 def summarise(trials: Sequence[Trial]) -> Report | None:
     """None with fewer than two weeks, when no error can be put on the result."""
-    by_week: dict[int, list[bool]] = defaultdict(list)
-    for trial in trials:
-        by_week[trial.outcome.week].append(trial.inside)
-    if len(by_week) < 2:
+    weeks = [t.outcome.week for t in trials]
+    if len(set(weeks)) < 2:
         return None
-    coverage = sum(t.inside for t in trials) / len(trials)
-    # Ratio estimator: each week contributes how far its hits were from what the
-    # overall coverage would give a week of its size.
-    residuals = [sum(hits) - coverage * len(hits) for hits in by_week.values()]
-    k = len(residuals)
-    error = math.sqrt(k / (k - 1) * sum(r * r for r in residuals)) / len(trials)
+    inside = [float(t.inside) for t in trials]
     return Report(
         outcomes=len(trials),
-        weeks=k,
-        coverage=coverage,
-        standard_error=error,
+        weeks=len(set(weeks)),
+        coverage=statistics.fmean(inside),
+        standard_error=error_by_week(weeks, inside),
         median_width=statistics.median(t.range[1] - t.range[0] for t in trials),
         score=statistics.fmean(t.score for t in trials),
     )
 
 
-def compare(outcomes: Sequence[Outcome]) -> dict[str, Report | None]:
-    return {name: summarise(run(outcomes, model)) for name, model in MODELS.items()}
+@dataclass(frozen=True)
+class Lead:
+    """How much lower a challenger's score is than the baseline's."""
+
+    size: float
+    standard_error: float
+
+    @property
+    def clear(self) -> bool:
+        return self.size > 2 * self.standard_error
 
 
-def choose(reports: dict[str, Report | None]) -> str:
-    """The best score, and the baseline unless something beats it."""
-    best = BASELINE
-    for name, report in reports.items():
-        champion = reports[best]
-        if report and champion and report.score < champion.score:
-            best = name
-    return best
+def lead(baseline: Sequence[Trial], challenger: Sequence[Trial]) -> Lead | None:
+    """Both must have predicted the same outcomes."""
+    if [t.outcome for t in baseline] != [t.outcome for t in challenger]:
+        raise ValueError("the models were not tested on the same outcomes")
+    weeks = [t.outcome.week for t in baseline]
+    if len(set(weeks)) < 2:
+        return None
+    gains = [b.score - c.score for b, c in zip(baseline, challenger, strict=True)]
+    return Lead(statistics.fmean(gains), error_by_week(weeks, gains))
+
+
+@dataclass(frozen=True)
+class Backtest:
+    reports: dict[str, Report | None]
+    leads: dict[str, Lead | None]  # each challenger's, over the baseline
+    chosen: str
+
+
+def backtest(outcomes: Sequence[Outcome]) -> Backtest:
+    """The baseline is used unless a challenger is clearly better."""
+    trials = {name: run(outcomes, model) for name, model in MODELS.items()}
+    leads = {
+        name: lead(trials[BASELINE], found)
+        for name, found in trials.items()
+        if name != BASELINE
+    }
+    clear = {name: found.size for name, found in leads.items() if found and found.clear}
+    return Backtest(
+        reports={name: summarise(found) for name, found in trials.items()},
+        leads=leads,
+        chosen=max(clear, key=lambda name: clear[name], default=BASELINE),
+    )

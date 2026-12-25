@@ -108,18 +108,47 @@ def test_one_week_is_not_a_backtest():
     assert backtest.summarise([]) is None
 
 
-def report(score):
-    return backtest.Report(100, 10, 0.9, 0.01, 0.1, score)
+def scored(*widths_by_week):
+    """Trials that contain their outcome, so that each scores its own width."""
+    return [
+        trial(week, 0.0, 0.0, width)
+        for week, widths in enumerate(widths_by_week)
+        for width in widths
+    ]
 
 
-@pytest.mark.parametrize(
-    ("baseline", "challenger", "chosen"),
-    [(2, 1, "own_history"), (1, 2, "pooled"), (1, 1, "pooled")],
-)
-def test_the_baseline_stays_unless_it_is_beaten(baseline, challenger, chosen):
-    reports = {"pooled": report(baseline), "own_history": report(challenger)}
-    assert backtest.choose(reports) == chosen
+def test_a_lead_is_measured_by_week():
+    found = backtest.lead(scored([3, 3], [3, 3]), scored([1, 1], [2, 2]))
+    # By hand: gains 2, 2, 1, 1. Mean 1.5; weekly residuals +1 and -1;
+    # sqrt(2/1 * 2) / 4 = 0.5.
+    assert found.size == pytest.approx(1.5)
+    assert found.standard_error == pytest.approx(0.5)
+    assert found.clear
 
 
-def test_no_report_means_the_baseline():
-    assert backtest.choose({"pooled": None, "own_history": None}) == "pooled"
+@pytest.mark.parametrize(("size", "clear"), [(2.1, True), (2.0, False), (-5, False)])
+def test_a_lead_is_clear_above_two_standard_errors(size, clear):
+    assert backtest.Lead(size, 1.0).clear is clear
+
+
+def test_models_are_only_compared_on_the_same_outcomes():
+    with pytest.raises(ValueError, match="same outcomes"):
+        backtest.lead(scored([1], [1]), scored([1, 1]))
+
+
+def test_the_baseline_stays_when_the_challenger_is_no_different():
+    # Every pool is alike, so its own history adds nothing.
+    alike = history(40, 20, lambda week, pool: ((week * 7 + pool * 3) % 23) / 1000)
+    assert backtest.backtest(alike).chosen == "pooled"
+
+
+def test_a_clearly_better_challenger_is_used():
+    # Each pool sits at its own level, which only its own history shows.
+    apart = history(60, 20, lambda week, pool: pool + (week * 7 % 23) / 1000)
+    assert backtest.backtest(apart).chosen == "own_history"
+
+
+def test_too_little_history_means_the_baseline_and_no_report():
+    found = backtest.backtest(history(5, 20))
+    assert found.chosen == "pooled"
+    assert set(found.reports.values()) == {None}

@@ -10,7 +10,7 @@ from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_EVEN, Decimal
 from pathlib import Path
 from typing import Any
 
-from gauge_ai.backtest import Report, choose, compare, run, summarise
+from gauge_ai.backtest import Report, backtest, run, summarise
 from gauge_ai.models import COVERAGE, MODELS, enough
 from gauge_ai.outcomes import History, load
 
@@ -24,9 +24,9 @@ def text(value: float, rounding: str = ROUND_HALF_EVEN) -> str:
 
 def estimates(history: History) -> dict[str, Any]:
     """The document gauge-contracts calls ``estimates``."""
-    reports = compare(history.outcomes)
-    name = choose(reports)
-    report = reports[name]
+    tested = backtest(history.outcomes)
+    name = tested.chosen
+    report = tested.reports[name]
     ready = enough(history.outcomes) and report is not None
     entries = []
     for pool_id in history.pool_ids:
@@ -92,13 +92,21 @@ def describe(history: History) -> str:
             f"{report.median_width:.3%} | {report.score:.4f} |"
         )
 
-    reports = compare(history.outcomes)
-    for name, report in reports.items():
+    tested = backtest(history.outcomes)
+    for name, report in tested.reports.items():
         add(name, report)
     for name, model in MODELS.items():
         trials = [t for t in run(history.outcomes, model) if not t.outcome.idle]
         add(f"{name}, active weeks only", summarise(trials))
-    return "\n".join([*lines, "", f"used for estimates: {choose(reports)}"])
+    lines.append("")
+    for name, found in tested.leads.items():
+        if found is not None:
+            verdict = "clear" if found.clear else "not clear"
+            lines.append(
+                f"{name} beats the baseline's score by {found.size:.4f} ± "
+                f"{found.standard_error:.4f}: {verdict}"
+            )
+    return "\n".join([*lines, f"used for estimates: {tested.chosen}"])
 
 
 def main(argv: list[str] | None = None) -> int:
