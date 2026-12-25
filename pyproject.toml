@@ -1,0 +1,26 @@
+[project]
+name = "gauge-ai"
+version = "0.1.0"
+description = "Ranges for what a Stellar liquidity-pool position may earn or lose, and how past ranges did"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "gauge-contract @ git+https://github.com/Use-Gauge/Gauge-contracts@92174b540d9f453b5f756ed7a4a3aab5a72b0cc4",
+    "hypothesis==6.148.0",
+    "pytest==9.1.1",
+    "ruff==0.14.5",
+]
+
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gauge_ai"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
