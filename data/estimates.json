@@ -1,0 +1,390 @@
+{
+ "model": "pooled",
+ "input_sha256": "688c61ae12800c6591f7b983e0f0517fdcc694783c2e852592faa3d8cbe1978c",
+ "stated_coverage": "0.9",
+ "trained_on": {
+  "outcomes": 1319,
+  "pools": 24,
+  "weeks": 57
+ },
+ "backtest": {
+  "observed_coverage": "0.865465",
+  "standard_error": "0.024555",
+  "outcomes": 721,
+  "weeks": 31
+ },
+ "estimates": [
+  {
+   "pool_id": "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "UNKNOWN",
+   "reason": "input_not_recorded"
+  },
+  {
+   "pool_id": "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "OK",
+   "lower": "-0.005135",
+   "upper": "0.001509"
+  },
+  {
+   "pool_id": "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "UNKNOWN",
+   "reason": "input_not_recorded"
+  },
+  {
+   "pool_id": "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "UNKNOWN",
+   "reason": "input_not_recorded"
+  },
+  {
+   "pool_id": "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "UNKNOWN",
+   "reason": "input_not_recorded"
+  },
+  {
+   "pool_id": "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a",
+   "metric": "net_pnl",
+   "layer": 3,
+   "from": {
+    "at": "2026-12-25T00:00:00+00:00",
+    "ledger": 66173073
+   },
+   "horizon_days": 7,
+   "status": "UNKNOWN",
+   "reason": "input_not_recorded"
+  }
+ ]
+}
